@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIME SIGNAL · Neon industrial",
+    "description": "LIME SIGNAL is an industrial-neon theme for DeepSeek Harness with matched dark and light appearances that follow Appearance. It adds a subtle animated graffiti mural, terminal-style conversation cards, framed sidebar keycaps and a draggable reasoning-effort slider in the composer. On a new app window, a blue star-signal splash appears with the real DeepSeek whale and HARNESS lockup; after the 00–100% signal meter reaches 100, the logo glides into the sidebar brand slot and cross-fades into the live interface. Use the LIME SIGNAL card under Settings → General to enable or disable it; Appearance keeps working normally. The theme uses local fonts only, makes no network requests and does not change model or tool behaviour. Some decorative selectors target DSH 0.3.0-rc.4 CSS-module class names; later DSH releases may drop those flourishes while the token-based palette keeps working."
+  }
+}

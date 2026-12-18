@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sprayA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1C44FF"/>
+      <stop offset="0.48" stop-color="#445CFF"/>
+      <stop offset="1" stop-color="#8B4DFF"/>
+    </linearGradient>
+    <linearGradient id="sprayB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF4FBF"/>
+      <stop offset="1" stop-color="#FF7C8D"/>
+    </linearGradient>
+    <linearGradient id="sprayC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E5BFF"/>
+      <stop offset="1" stop-color="#36D7FF"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#78E6FF" stop-opacity="0.36"/>
+      <stop offset="0.72" stop-color="#5865FF" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#5865FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.5" fill="#050809"/>
+    </pattern>
+    <pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path d="M0 0V13" stroke="#D8FF45" stroke-width="2" opacity="0.5"/>
+      <animateTransform attributeName="patternTransform" type="rotate" from="24" to="34" dur="12s" repeatCount="indefinite"/>
+    </pattern>
+    <filter id="paintRough" x="-14%" y="-24%" width="128%" height="158%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.032" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paintFine" x="-14%" y="-22%" width="128%" height="154%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055 0.08" numOctaves="1" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paintEdge" x="-16%" y="-18%" width="132%" height="136%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="24" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <style>
+      /* Paint, not chrome: only the mural itself moves. */
+      .ls-art-wash { transform-origin: center; animation: ls-art-wash 16s ease-in-out infinite alternate; }
+      @keyframes ls-art-wash { from { transform: translateX(-4px) scaleY(0.985); } to { transform: translateX(5px) scaleY(1.025); } }
+
+      .ls-art-index { animation: ls-art-index 12s ease-in-out infinite alternate; }
+      @keyframes ls-art-index { from { transform: translateY(1px); } to { transform: translateY(-5px); } }
+
+      .ls-art-halftone { transform-box: fill-box; transform-origin: center; animation: ls-art-halftone 13s ease-in-out infinite alternate; }
+      @keyframes ls-art-halftone { from { transform: translateY(2px) rotate(-1.4deg); } to { transform: translateY(-3px) rotate(1.4deg); } }
+
+      .ls-art-tape { transform-box: fill-box; transform-origin: center; animation: ls-art-tape 11s ease-in-out infinite alternate; }
+      @keyframes ls-art-tape { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg); } }
+
+      .ls-art-smiley { transform-box: fill-box; transform-origin: 50% 55%; animation: ls-art-smiley 9.5s ease-in-out infinite alternate; }
+      @keyframes ls-art-smiley { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-5px) rotate(1.4deg); } }
+      .ls-art-smiley-eye { transform-box: fill-box; transform-origin: center; animation: ls-art-smiley-eye 4.8s ease-in-out infinite; }
+      .ls-art-smiley-eye-b { animation-delay: -1.2s; }
+      @keyframes ls-art-smiley-eye {
+        0%, 100% { transform: rotate(-7deg) scale(0.84); }
+        46% { transform: rotate(7deg) scale(1.14); }
+        62% { transform: rotate(0deg) scale(1.02); }
+      }
+
+      .ls-art-orbit { transform-box: fill-box; transform-origin: center; animation: ls-art-spin 30s linear infinite; }
+      @keyframes ls-art-spin { to { transform: rotate(360deg); } }
+
+      .ls-art-bolt { animation: ls-art-bolt 10.5s linear infinite; }
+      @keyframes ls-art-bolt {
+        0%, 70%, 75%, 84%, 100% { opacity: 1; }
+        71%, 73% { opacity: 0.5; }
+        78%, 80% { opacity: 0.72; }
+      }
+
+      .ls-art-draw path { stroke-dasharray: 1 1; animation: ls-art-draw 14s ease-in-out infinite; }
+      .ls-art-draw path:nth-child(1) { animation-delay: 0s; }
+      .ls-art-draw path:nth-child(2) { animation-delay: 0.35s; }
+      .ls-art-draw path:nth-child(3) { animation-delay: 0.85s; }
+      .ls-art-draw path:nth-child(4) { animation-delay: 1.15s; }
+      @keyframes ls-art-draw {
+        0% { stroke-dashoffset: 1; }
+        20% { stroke-dashoffset: 0; }
+        78% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -1; }
+      }
+
+      .ls-art-speckle circle { transform-box: fill-box; transform-origin: center; animation: ls-art-twinkle 6.4s ease-in-out infinite alternate; }
+      .ls-art-speckle circle:nth-child(2n) { animation-delay: -1.8s; }
+      .ls-art-speckle circle:nth-child(3n) { animation-delay: -3.1s; }
+      @keyframes ls-art-twinkle { from { opacity: 0.22; transform: translateY(1px) scale(0.8); } to { opacity: 0.5; transform: translateY(-5px) scale(1.12); } }
+    </style>
+  </defs>
+
+  <!-- Blue / ultraviolet spray wash across the top of the workspace. -->
+  <g class="ls-art-wash" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#paintEdge)">
+    <path d="M-120 175C40 58 178 81 284 164c105 82 208 155 358 45" stroke="url(#sprayA)" stroke-width="68" opacity="0.4"/>
+    <path d="M-26 222C104 117 225 137 334 220c96 74 189 124 307 69" stroke="#78E6FF" stroke-width="9" opacity="0.42"/>
+    <path d="M878 86c80-95 213-98 294-30 47 39 96 40 161 12" stroke="url(#sprayB)" stroke-width="25" opacity="0.3"/>
+    <path d="M970 129c64-56 142-69 208-31" stroke="#D8FF45" stroke-width="4" opacity="0.5"/>
+  </g>
+
+  <!-- Static wet paint running down the outer left margin. -->
+  <g class="ls-art-paint-runs" filter="url(#paintFine)" fill="none" stroke-linecap="round">
+    <circle cx="42" cy="122" r="9.5" fill="#78E6FF" stroke="none" opacity="0.78"/>
+    <path d="M42 123c5 34 0 61 4 102" stroke="#78E6FF" stroke-width="11" opacity="0.82"/>
+    <circle cx="46" cy="233" r="11" fill="#78E6FF" stroke="none" opacity="0.82"/>
+
+    <circle cx="94" cy="100" r="10.5" fill="#D8FF45" stroke="none" opacity="0.66"/>
+    <path d="M94 102c-4 44 6 77 1 121" stroke="#D8FF45" stroke-width="13" opacity="0.68"/>
+    <circle cx="95" cy="230" r="12" fill="#D8FF45" stroke="none" opacity="0.68"/>
+
+    <circle cx="120" cy="157" r="8.5" fill="#FF4FBF" stroke="none" opacity="0.64"/>
+    <path d="M120 157c4 31 0 56 3 83" stroke="#FF4FBF" stroke-width="9" opacity="0.64"/>
+    <circle cx="123" cy="247" r="9" fill="#FF4FBF" stroke="none" opacity="0.64"/>
+
+    <circle cx="20" cy="183" r="6.5" fill="#D8FF45" stroke="none" opacity="0.6"/>
+    <path d="M20 185c2 23 0 40 2 60" stroke="#D8FF45" stroke-width="7.5" opacity="0.6"/>
+    <circle cx="22" cy="252" r="7.5" fill="#D8FF45" stroke="none" opacity="0.6"/>
+
+    <circle cx="146" cy="141" r="6" fill="#FFB86B" stroke="none" opacity="0.62"/>
+    <path d="M146 141c3 27 0 48 2 73" stroke="#FFB86B" stroke-width="7" opacity="0.62"/>
+    <circle cx="149" cy="221" r="7" fill="#FFB86B" stroke="none" opacity="0.62"/>
+
+    <circle cx="70" cy="193" r="3.6" fill="#78E6FF" stroke="none" opacity="0.5"/>
+    <circle cx="70" cy="202" r="2.2" fill="#78E6FF" stroke="none" opacity="0.4"/>
+    <circle cx="110" cy="209" r="2.8" fill="#D8FF45" stroke="none" opacity="0.45"/>
+  </g>
+
+  <!-- Overspray / paint freckles, kept off the dominant text column. -->
+  <g class="ls-art-speckle" fill="#78E6FF">
+    <circle cx="84" cy="98" r="4" opacity="0.48"/>
+    <circle cx="48" cy="122" r="2.5" opacity="0.4"/>
+    <circle cx="404" cy="134" r="3" opacity="0.42"/>
+    <circle cx="435" cy="153" r="2" opacity="0.35"/>
+    <circle cx="1152" cy="35" r="3.5" opacity="0.42"/>
+    <circle cx="1120" cy="70" r="2" opacity="0.36"/>
+    <circle cx="1314" cy="123" r="4" opacity="0.3"/>
+  </g>
+  <g class="ls-art-speckle" fill="#FF4FBF">
+    <circle cx="1224" cy="103" r="3.4" opacity="0.42"/>
+    <circle cx="1278" cy="66" r="2.2" opacity="0.32"/>
+    <circle cx="947" cy="70" r="2.5" opacity="0.32"/>
+  </g>
+
+  <!-- Hand-drawn starburst in the left gutter. -->
+  <g class="ls-art-star">
+    <g transform="translate(255 166) rotate(13)" filter="url(#paintRough)">
+      <path d="M0-79C11-30 23-13 76 0C23 12 11 30 0 79C-11 30-23 12-76 0C-23-13-11-30 0-79Z" fill="#D8FF45" opacity="0.56"/>
+      <path d="M0-54C8-23 14-10 48 0C14 9 8 21 0 54C-8 21-14 9-48 0C-14-10-8-23 0-54Z" fill="#050809" opacity="0.86"/>
+      <circle cx="0" cy="0" r="11" fill="#78E6FF" opacity="0.85"/>
+      <path d="M-99 18 99-18M-32-94 34 92" stroke="#D8FF45" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+  </g>
+
+  <!-- Two-storey spray lettering: DeepSeek, with wet paint runs. -->
+  <g transform="translate(24 398) rotate(-7.5)">
+    <g filter="url(#paintRough)" font-family="Impact,Arial Black,sans-serif" font-weight="900" letter-spacing="4">
+      <text x="8" y="11" font-size="154" fill="none" stroke="#FF4FBF" stroke-width="4" opacity="0.3">Deep</text>
+      <text x="0" y="0" font-size="154" fill="#D8FF45" fill-opacity="0.08" stroke="#D8FF45" stroke-width="4" opacity="0.6">Deep</text>
+      <text x="26" y="135" font-size="154" fill="none" stroke="#FF4FBF" stroke-width="4" opacity="0.3">Seek</text>
+      <text x="18" y="124" font-size="154" fill="#78E6FF" fill-opacity="0.08" stroke="#78E6FF" stroke-width="4" opacity="0.6">Seek</text>
+    </g>
+  </g>
+
+  <!-- Big offset numerals: the same 01 index used by the sidebar. -->
+  <g class="ls-art-index">
+    <g font-family="Impact,Arial Black,sans-serif" font-weight="900" transform="translate(1120 335) rotate(4)">
+      <text x="0" y="0" font-size="264" fill="none" stroke="#78E6FF" stroke-width="2.5" opacity="0.18">01</text>
+      <text x="11" y="12" font-size="264" fill="none" stroke="#8B5CFF" stroke-width="2.5" opacity="0.22">01</text>
+    </g>
+  </g>
+
+  <!-- Cyan marker arrow and a scribbled circle in the left gutter. -->
+  <g class="ls-art-draw" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 38)">
+    <path pathLength="1" d="M55 554c87-57 184-62 272-9 22 13 42 31 58 54" stroke="#78E6FF" stroke-width="5" opacity="0.56"/>
+    <path pathLength="1" d="m383 607 7-47-42 21" stroke="#78E6FF" stroke-width="5" opacity="0.6"/>
+    <path pathLength="1" d="M78 760c50-31 105-22 134 22 23 37 2 78-38 82-45 5-73-35-51-75 23-43 109-73 181-51" stroke="#D8FF45" stroke-width="6" opacity="0.54"/>
+    <path pathLength="1" d="M122 646c39-27 88-24 121 10M145 670c33-16 65-10 90 12" stroke="#FF4FBF" stroke-width="4" opacity="0.5"/>
+  </g>
+
+  <!-- Halftone spray panel under the larger numerals. -->
+  <g class="ls-art-halftone">
+    <g transform="translate(1110 438) rotate(-9)" opacity="0.52">
+      <rect x="0" y="0" width="250" height="126" fill="#FF4FBF" opacity="0.22"/>
+      <rect x="0" y="0" width="250" height="126" fill="url(#dots)" opacity="0.55"/>
+      <path d="M-12 8 262-8M-14 132 264 112" stroke="#FF4FBF" stroke-width="4" opacity="0.55"/>
+    </g>
+  </g>
+
+  <!-- Paint-shop tape reading DEEP / SEEK / REPEAT. -->
+  <g class="ls-art-tape">
+    <g transform="translate(1188 284) rotate(79)" filter="url(#paintFine)">
+      <path d="M0 0h46l-5 14 5 15-5 16 5 15-5 16 5 15-5 16 5 15-5 16 5 15-5 16 5 15-5 16 5 15-5 16 5 15-5 16 5 15-5 16 5 15-5 14H0l4-14-4-15 4-16-4-15 4-16-4-15 4-16-4-15 4-16-4-15 4-16-4-15 4-16-4-15 4-16-4-15 4-14z" fill="#FF4FBF" opacity="0.82"/>
+      <text x="31" y="270" transform="rotate(-90 31 270)" fill="#050809" font-family="Consolas,monospace" font-size="15" font-weight="700" letter-spacing="2.2" text-anchor="middle">DEEP / SEEK / REPEAT</text>
+    </g>
+  </g>
+
+  <!-- Sprayed smiley in the bottom-right gutter. -->
+  <g class="ls-art-smiley">
+    <g transform="translate(1216 752) rotate(-7)" filter="url(#paintRough)">
+      <circle r="98" fill="#8B5CFF" opacity="0.23"/>
+      <circle r="98" fill="none" stroke="#D8FF45" stroke-width="6" opacity="0.52"/>
+      <circle class="ls-art-orbit" r="78" fill="none" stroke="#78E6FF" stroke-width="2.5" stroke-dasharray="3 12" opacity="0.62"/>
+      <g fill="none" stroke="#D8FF45" stroke-width="8" stroke-linecap="round" opacity="0.62">
+        <g class="ls-art-smiley-eye ls-art-smiley-eye-a">
+          <path d="M-54 -24 L-20 -1 M-20 -24 L-54 -1"/>
+        </g>
+        <g class="ls-art-smiley-eye ls-art-smiley-eye-b">
+          <path d="M20 -24 L54 -1 M54 -24 L20 -1"/>
+        </g>
+      </g>
+      <path d="M-45 33c28 37 68 38 96 1" fill="none" stroke="#D8FF45" stroke-width="8" stroke-linecap="round" opacity="0.62"/>
+      <path d="M80-74 138-128M84-134 130-72" fill="none" stroke="#FF4FBF" stroke-width="5" stroke-linecap="round" opacity="0.54"/>
+    </g>
+  </g>
+
+  <!-- Cyan lightning slashed across the right edge. -->
+  <g class="ls-art-bolt" transform="translate(1360 395) rotate(12)">
+    <path d="M15-88-35 0h36L-9 92l76-111H31L57-88Z" fill="#78E6FF" opacity="0.37"/>
+    <path d="M15-88-35 0h36L-9 92l76-111H31L57-88Z" fill="none" stroke="#D8FF45" stroke-width="2.5" opacity="0.45"/>
+  </g>
+
+  <!-- Purple paint pull in the lower-left corner. -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-90 884c127-82 206-68 305-9 80 48 147 40 225-12" stroke="url(#sprayA)" stroke-width="36" opacity="0.34"/>
+    <path d="M-42 917c119-57 202-42 290 8" stroke="#78E6FF" stroke-width="5" opacity="0.48"/>
+    <path d="M183 973c34 27 59 19 83-6" stroke="#FF4FBF" stroke-width="5" opacity="0.5"/>
+  </g>
+
+  <!-- Zine-style markers and crop marks. -->
+  <g stroke="#9DB2A9" stroke-width="2" opacity="0.45">
+    <path d="M36 586h18M45 577v18M520 82h16M528 74v16M1052 646h18M1061 637v18M84 690h16M92 682v16M1328 864h18M1337 855v18M610 842h16M618 834v16"/>
+    <path d="M1101 832h96M1101 842h68M1101 852h80" opacity="0.5"/>
+  </g>
+
+  <!-- Lime caution hatch, a small print badge and a crop of stencil type. -->
+  <g transform="translate(64 866) rotate(-6)">
+    <rect x="0" y="0" width="158" height="24" fill="url(#hatch)" opacity="0.5"/>
+    <rect x="0" y="0" width="158" height="24" fill="none" stroke="#D8FF45" stroke-width="2" opacity="0.55"/>
+    <text x="0" y="59" fill="#D8FF45" font-family="Consolas,monospace" font-size="17" font-weight="700" letter-spacing="2.7" opacity="0.62">DEEPSEEK // DIVE DEEP</text>
+  </g>
+
+  <!-- A small orange tick keeps the palette from flattening into greens and blues. -->
+  <g transform="translate(464 874) rotate(8)" fill="none" stroke="#FFB86B" stroke-linecap="round">
+    <path d="M0 0 76 4M8 23 58 26" stroke-width="5" opacity="0.52"/>
+    <circle cx="91" cy="10" r="6" fill="#FFB86B" stroke="none" opacity="0.52"/>
+    <circle cx="108" cy="25" r="3" fill="#FFB86B" stroke="none" opacity="0.52"/>
+  </g>
+
+  <!-- Soft centre light underlays the card without making it opaque. -->
+  <ellipse cx="720" cy="500" rx="510" ry="430" fill="url(#halo)" opacity="0.36"/>
+</svg>

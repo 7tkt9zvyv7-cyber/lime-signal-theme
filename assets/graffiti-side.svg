@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 430" preserveAspectRatio="xMidYMax meet">
+  <defs>
+    <linearGradient id="sidePurple" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5C36FF"/>
+      <stop offset="1" stop-color="#2EA9FF"/>
+    </linearGradient>
+    <filter id="sidePaint" x="-16%" y="-18%" width="132%" height="136%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="2" seed="15" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <style>
+      .ls-side-paint { animation: ls-side-paint 12s ease-in-out infinite alternate; }
+      @keyframes ls-side-paint { from { transform: translateX(-3px); } to { transform: translateX(4px); } }
+      .ls-side-star { transform-box: fill-box; transform-origin: center; animation: ls-side-star 8s ease-in-out infinite alternate; }
+      @keyframes ls-side-star { from { transform: rotate(-8deg) scale(0.95); } to { transform: rotate(8deg) scale(1.08); } }
+      .ls-side-star-core { transform-box: fill-box; transform-origin: center; animation: ls-side-star-core 4.2s ease-in-out infinite alternate; }
+      @keyframes ls-side-star-core { from { opacity: 0.45; transform: scale(0.7); } to { opacity: 0.95; transform: scale(1.25); } }
+      .ls-side-caption { animation: ls-side-caption 9s ease-in-out infinite alternate; }
+      @keyframes ls-side-caption { from { opacity: 0.8; } to { opacity: 1; } }
+      .ls-side-index { transform-box: fill-box; transform-origin: center; animation: ls-side-index 11s ease-in-out infinite alternate; }
+      @keyframes ls-side-index { from { transform: translateY(1px); } to { transform: translateY(-5px); } }
+    </style>
+  </defs>
+
+  <g class="ls-side-paint" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#sidePaint)">
+    <path d="M-55 376C18 299 93 303 155 339c56 32 104 17 190-45" stroke="url(#sidePurple)" stroke-width="42" opacity="0.34"/>
+    <path d="M-24 385c64-56 124-57 174-24 47 31 83 27 123 0" stroke="#78E6FF" stroke-width="5" opacity="0.44"/>
+    <path d="M34 186c28-35 68-48 107-28" stroke="#D8FF45" stroke-width="4" opacity="0.48"/>
+    <path d="m128 143 15 15-4 24M128 143l-15 17 21 22" stroke="#D8FF45" stroke-width="4" opacity="0.52"/>
+    <path d="M72 247c28-19 60-17 86 4" stroke="#FF4FBF" stroke-width="4" opacity="0.42"/>
+    <path d="M35 405c34-12 75-11 115 2M43 414c27-6 57-6 88 0" stroke="#9DB2A9" stroke-width="2" opacity="0.4"/>
+  </g>
+
+  <g class="ls-side-star">
+    <g transform="translate(218 280) rotate(11)">
+      <path d="M0-37C5-14 11-7 35 0 11 6 5 14 0 37-5 14-11 6-35 0-11-7-5-14 0-37Z" fill="#D8FF45" opacity="0.48"/>
+      <circle class="ls-side-star-core" r="5" fill="#78E6FF" opacity="0.7"/>
+    </g>
+  </g>
+
+  <g class="ls-side-caption" transform="translate(28 337) rotate(-8)">
+    <text x="0" y="0" fill="#D8FF45" font-family="Consolas,monospace" font-size="14" font-weight="700" letter-spacing="1.8" opacity="0.62">DEEPSEEK // DIVE DEEP</text>
+    <rect x="0" y="11" width="174" height="8" fill="#D8FF45" opacity="0.23"/>
+  </g>
+
+  <g class="ls-side-index">
+    <g font-family="Impact,Arial Black,sans-serif" font-weight="900" transform="translate(20 151) rotate(-8)">
+      <text x="0" y="0" font-size="118" fill="none" stroke="#78E6FF" stroke-width="2" opacity="0.13">01</text>
+    </g>
+  </g>
+</svg>

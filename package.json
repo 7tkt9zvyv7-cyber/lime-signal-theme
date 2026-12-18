@@ -1,0 +1,70 @@
+{
+  "name": "@local/lime-signal-theme",
+  "version": "1.22.0",
+  "description": "LIME SIGNAL · 荧光信号 — an industrial-neon theme for DeepSeek Harness with animated graffiti, a blue star-signal boot, and matched light/dark appearances.",
+  "license": "MIT",
+  "author": "7tkt9zvyv7-cyber",
+  "homepage": "https://github.com/7tkt9zvyv7-cyber/lime-signal-theme#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/7tkt9zvyv7-cyber/lime-signal-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/7tkt9zvyv7-cyber/lime-signal-theme/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-theme",
+    "theme",
+    "industrial-neon",
+    "graffiti"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check client.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client.template.js",
+    "theme.css",
+    "scripts/build.mjs",
+    "assets/*.svg",
+    "assets/light-tokens.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/icon-180.png",
+    "docs/screenshots",
+    "screenshots.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  }
+}

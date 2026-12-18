@@ -1,0 +1,3 @@
+- insert:
+    - id: lime-signal-theme
+      name: '@local/lime-signal-theme'
