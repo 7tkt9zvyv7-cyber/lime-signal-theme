@@ -1,7 +1,7 @@
 {
   "name": "@local/lime-signal-theme",
-  "version": "1.22.0",
-  "description": "LIME SIGNAL · 荧光信号 — an industrial-neon theme for DeepSeek Harness with animated graffiti, a blue star-signal boot, and matched light/dark appearances.",
+  "version": "1.25.0",
+  "description": "LIME SIGNAL · 荧光信号 — an industrial-neon theme for DeepSeek Harness with original graffiti, matched cobalt-on-obsidian / cobalt-on-paper appearances and a runtime DSH CSS-module adapter. Optional boot intro and reasoning slider are off by default.",
   "license": "MIT",
   "author": "7tkt9zvyv7-cyber",
   "homepage": "https://github.com/7tkt9zvyv7-cyber/lime-signal-theme#readme",

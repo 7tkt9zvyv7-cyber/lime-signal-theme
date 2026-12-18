@@ -21,7 +21,9 @@ html[data-dsh-lime-signal] {
   --ls-magenta: #2861ff;
   --ls-text: #e5e8f1;
   --ls-muted: #b0b4be;
-  --ls-dim: #8b8e98;
+  --ls-dim: #9aa0ad;
+  --ls-art-main: url("__LS_GRAFFITI_MAIN__");
+  --ls-art-side: url("__LS_GRAFFITI_SIDE__");
   --dsw-radius-xs: 2px;
   --dsw-radius-sm: 4px;
   --dsw-radius-md: 5px;
@@ -38,7 +40,7 @@ html[data-dsh-lime-signal][data-ls-scheme="light"] {
   --ls-panel-2: #f4f7ed;
   --ls-panel-3: #ecf2e2;
   --ls-lime: #1447d2;
-  --ls-lime-hot: #3f6dea;
+  --ls-lime-hot: #2f5bd1;
   --ls-lime-ink: #0b2a7f;
   --ls-lime-dim: rgba(53, 92, 200, 0.34);
   --ls-lime-soft: rgba(53, 92, 200, 0.12);
@@ -48,14 +50,18 @@ html[data-dsh-lime-signal][data-ls-scheme="light"] {
   --ls-magenta: #1643bd;
   --ls-text: #1c1f29;
   --ls-muted: #494d58;
-  --ls-dim: #656a77;
+  --ls-dim: #596377;
+  --ls-art-main: url("__LS_GRAFFITI_MAIN_LIGHT__");
+  --ls-art-side: url("__LS_GRAFFITI_SIDE_LIGHT__");
   accent-color: var(--ls-lime-ink);
 }
 
 html[data-dsh-lime-signal] body {
-  --dsw-font-family: "Bahnschrift", "Segoe UI Variable Display", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
-  --ds-font-family-code: "Cascadia Mono", Consolas, "Microsoft YaHei UI", monospace;
-  --dsw-font-family-brand: "Bahnschrift", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  /* A user-selected font (Settings → General → Fonts) always leads the stack;
+     the theme's industrial faces are only fallbacks when none was chosen. */
+  --dsw-font-family: var(--dsh-font-family-text, "Bahnschrift", "Segoe UI Variable Display", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif), "Bahnschrift", "Segoe UI Variable Display", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --ds-font-family-code: var(--dsh-font-family-code, "Cascadia Mono", Consolas, "Microsoft YaHei UI", monospace), "Cascadia Mono", Consolas, "Microsoft YaHei UI", monospace;
+  --dsw-font-family-brand: var(--dsh-font-family-text, "Bahnschrift", "Segoe UI", "Microsoft YaHei UI", sans-serif), "Bahnschrift", "Segoe UI", "Microsoft YaHei UI", sans-serif;
   --dsw-focus-ring-color: var(--ls-cyan);
   --dsw-alias-menu-group-header-fill: rgba(10, 18, 19, 0.96);
   --dsw-specific-menu: rgba(8, 14, 15, 0.9);
@@ -116,7 +122,7 @@ html[data-dsh-lime-signal][data-windows-titlebar] .mP3x-q_frame {
 
 html[data-dsh-lime-signal] .mP3x-q_centerCol {
   background-color: transparent;
-  background-image: url("__LS_GRAFFITI_MAIN__");
+  background-image: var(--ls-art-main);
   background-repeat: no-repeat;
   background-position: 54% 32%;
   background-size: cover;
@@ -126,7 +132,7 @@ html[data-dsh-lime-signal] .mP3x-q_centerCol {
 html[data-dsh-lime-signal] .mP3x-q_sidebarCol {
   background-color: #05090a;
   background-image:
-    url("__LS_GRAFFITI_SIDE__"),
+    var(--ls-art-side),
     linear-gradient(90deg, transparent calc(100% - 1px), rgba(123, 224, 197, 0.3) 100%),
     radial-gradient(ellipse 150% 28% at 0% 0%, rgba(40, 113, 170, 0.17) 0%, transparent 72%),
     repeating-linear-gradient(0deg, rgba(180, 230, 215, 0.018) 0 1px, transparent 1px 5px);
@@ -209,7 +215,7 @@ html[data-dsh-lime-signal] .wtg9ga_brandIdentity::after {
   align-self: flex-start;
   margin-top: 1px;
   color: var(--ls-cyan);
-  font: 600 9px/1 Consolas, monospace;
+  font: 600 10.5px/1 Consolas, monospace;
   letter-spacing: 0.05em;
   opacity: 0.8;
 }
@@ -305,7 +311,7 @@ html[data-dsh-lime-signal] .wtg9ga_panelEntry::before {
   left: 8px;
   transform: translateY(-50%);
   color: var(--ls-cyan);
-  font: 500 9px/1 Consolas, monospace;
+  font: 500 10.5px/1 Consolas, monospace;
   letter-spacing: 0.04em;
   opacity: 0.72;
   pointer-events: none;
@@ -348,7 +354,7 @@ html[data-dsh-lime-signal] .GAkraW_sectionHeader {
 
 html[data-dsh-lime-signal] .GAkraW_sectionLabel {
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -369,7 +375,7 @@ html[data-dsh-lime-signal] .wnFoaW_projectRow {
 html[data-dsh-lime-signal] .wnFoaW_projectRow .wnFoaW_title {
   color: var(--ls-cyan);
   font-family: "Bahnschrift", "Segoe UI", sans-serif;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -398,7 +404,7 @@ html[data-dsh-lime-signal] .wnFoaW_sessionRow .wnFoaW_title {
 html[data-dsh-lime-signal] .wnFoaW_sessionRow .wnFoaW_time {
   color: var(--ls-dim);
   font-family: Consolas, monospace;
-  font-size: 10px;
+  font-size: 11.5px;
   letter-spacing: 0.03em;
 }
 
@@ -440,8 +446,7 @@ html[data-dsh-lime-signal] .an3WzG_root {
 html[data-dsh-lime-signal] .an3WzG_header {
   position: relative;
   border-bottom: 1px solid rgba(77, 124, 255, 0.18);
-  background: linear-gradient(180deg, rgba(5, 9, 10, 0.68), rgba(5, 9, 10, 0.12));
-  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, #081013 0%, #070d10 72%, #071012 100%);
 }
 
 html[data-dsh-lime-signal] .an3WzG_headerBlank {
@@ -480,7 +485,7 @@ html[data-dsh-lime-signal] .an3WzG_tab {
   padding: 9px 9px 8px;
   color: var(--ls-dim);
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -545,7 +550,7 @@ html[data-dsh-lime-signal] .WOwLGG_previewBadge {
   background: var(--ls-cyan-soft);
   color: var(--ls-cyan);
   font-family: Consolas, monospace;
-  font-size: 10px;
+  font-size: 11.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -580,7 +585,7 @@ html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .an3WzG_composerHero:
   top: -9px;
   padding: 0 8px;
   background: var(--ls-void);
-  font: 600 9px/18px Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 10.5px/18px Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0.82;
@@ -635,7 +640,7 @@ html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .WOwLGG_titleGroup::a
   left: 50%;
   transform: translateX(-50%);
   color: color-mix(in srgb, var(--ls-cyan) 70%, var(--ls-muted));
-  font: 600 9px/1 Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.38em;
   white-space: nowrap;
   opacity: 0.9;
@@ -657,7 +662,7 @@ html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .WOwLGG_previewBadge 
   background: color-mix(in srgb, var(--ls-lime) 11%, transparent);
   color: var(--ls-lime-ink);
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 10px;
+  font-size: 11.5px;
   letter-spacing: 0.18em;
   transform: rotate(-2deg);
 }
@@ -678,7 +683,7 @@ html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .an3WzG_heroWorkspace
   flex: none;
   margin-right: 2px;
   color: var(--ls-cyan);
-  font: 600 9px/1 Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.13em;
   opacity: 0.72;
 }
@@ -686,7 +691,7 @@ html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .an3WzG_heroWorkspace
 html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .an3WzG_heroWorkspaceRow button {
   color: var(--ls-muted);
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.035em;
 }
 
@@ -786,12 +791,12 @@ html[data-dsh-lime-signal] [data-conversation-variant="main"] .V4vHZW_column {
   border-top-color: rgba(77, 124, 255, 0.42);
   border-left: 2px solid var(--ls-cyan);
   border-radius: 0 6px 0 0;
-  background:
-    linear-gradient(155deg, rgba(8, 15, 18, 0.9) 0%, rgba(5, 10, 12, 0.8) 55%, rgba(6, 12, 14, 0.88) 100%);
+  /* Opaque ink, not live backdrop blur: the animated mural stays behind the
+     reading surface without forcing it to re-blur on every animation frame. */
+  background: linear-gradient(155deg, #081013 0%, #060c0f 55%, #070e11 100%);
   box-shadow:
     0 28px 80px rgba(0, 0, 0, 0.45),
     inset 0 0 0 1px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(14px);
 }
 
 html[data-dsh-lime-signal] [data-conversation-variant="main"] .V4vHZW_column::before {
@@ -803,7 +808,7 @@ html[data-dsh-lime-signal] [data-conversation-variant="main"] .V4vHZW_column::be
   padding: 0 0 10px;
   border-bottom: 1px dashed rgba(77, 124, 255, 0.25);
   color: var(--ls-cyan);
-  font: 600 10px/1 Consolas, monospace;
+  font: 600 11.5px/1 Consolas, monospace;
   letter-spacing: 0.17em;
   text-shadow: 0 0 14px rgba(77, 124, 255, 0.28);
 }
@@ -904,7 +909,7 @@ html[data-dsh-lime-signal] .hE4tRW_label {
 
 html[data-dsh-lime-signal] .hE4tRW_durationNumber {
   color: var(--ls-cyan);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -918,7 +923,7 @@ html[data-dsh-lime-signal] .VJlF5q_title {
 html[data-dsh-lime-signal] .VJlF5q_summary {
   color: var(--ls-muted);
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 html[data-dsh-lime-signal] .VJlF5q_root[data-expanded] [data-open] [data-disclosure-header] {
@@ -935,7 +940,13 @@ html[data-dsh-lime-signal] [data-disclosure-row] {
    -------------------------------------------------------------------------- */
 
 html[data-dsh-lime-signal] .an3WzG_composerSeat {
-  background: linear-gradient(180deg, rgba(5, 8, 9, 0) 0px, rgba(5, 8, 9, 0.9) 38px) !important;
+  /* The seat is wider than the input card. Its full-width fade used to leave
+     two black wings on either side of the composer, reading as cast shadow.
+     Keep the seat fully transparent and let the mural show beside the card. */
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
 }
 
 html[data-dsh-lime-signal] .GRgSLq_card {
@@ -967,7 +978,7 @@ html[data-dsh-lime-signal] .GRgSLq_card::before {
   padding: 0 7px;
   background: #060b0c;
   color: var(--ls-cyan);
-  font: 600 9px/12px Consolas, monospace;
+  font: 600 10.5px/14px Consolas, monospace;
   letter-spacing: 0.16em;
   pointer-events: none;
 }
@@ -999,7 +1010,7 @@ html[data-dsh-lime-signal] .GRgSLq_add:hover:not(:disabled) {
 html[data-dsh-lime-signal] .GRgSLq_select {
   color: var(--ls-muted);
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.025em;
 }
 
@@ -1059,7 +1070,7 @@ html[data-dsh-lime-signal] [data-session-panel]::before {
   padding: 0 10px;
   background: var(--ls-lime);
   color: #050809;
-  font: 700 9px/1 Consolas, "Microsoft YaHei UI", monospace;
+  font: 700 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.17em;
   pointer-events: none;
 }
@@ -1067,7 +1078,7 @@ html[data-dsh-lime-signal] [data-session-panel]::before {
 html[data-dsh-lime-signal] ._2ImnHa_title {
   color: var(--ls-cyan);
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1090,8 +1101,8 @@ html[data-dsh-lime-signal] ._2ImnHa_badgeTotal {
   background: rgba(85, 124, 231, 0.08);
   color: var(--ls-lime);
   font-family: Consolas, monospace;
-  font-size: 9px;
-  height: 15px;
+  font-size: 11px;
+  height: 17px;
   min-width: 18px;
 }
 
@@ -1108,7 +1119,7 @@ html[data-dsh-lime-signal] [data-session-panel-row] [data-row-part="icon"] {
 html[data-dsh-lime-signal] [data-session-panel-row] [data-row-part="detail"] {
   color: var(--ls-dim);
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 html[data-dsh-lime-signal] [data-session-panel-row]:hover {
@@ -1118,7 +1129,7 @@ html[data-dsh-lime-signal] [data-session-panel-row]:hover {
 html[data-dsh-lime-signal] ._2ImnHa_fold {
   color: var(--ls-dim);
   font-family: Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1156,7 +1167,7 @@ html[data-dsh-lime-signal] .md-code-block > div:first-child {
 html[data-dsh-lime-signal] .AhNOcG_infostring {
   color: var(--ls-lime);
   font-family: Consolas, monospace;
-  font-size: 10px;
+  font-size: 11.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1174,9 +1185,9 @@ html[data-dsh-lime-signal] [data-slot] {
   --ls-effort-accent: var(--ls-lime, var(--dsw-alias-state-business-primary, #3c70ff));
   position: relative;
   box-sizing: border-box;
-  flex: 0 1 206px;
-  width: clamp(144px, 15vw, 206px);
-  min-width: 138px;
+  flex: 0 1 254px;
+  width: clamp(184px, 19vw, 254px);
+  min-width: 176px;
   margin-right: 2px;
   padding: 2px 9px 1px 12px;
   border-left: 1px solid color-mix(in srgb, var(--ls-effort-accent) 42%, transparent);
@@ -1189,6 +1200,10 @@ html[data-dsh-lime-signal] [data-slot] {
 
 .ls-effort[data-tone="low"] {
   --ls-effort-accent: var(--ls-cyan, var(--dsw-alias-state-business-primary, #3c70ff));
+}
+
+.ls-effort[data-tone="off"] {
+  --ls-effort-accent: var(--dsw-alias-label-tertiary);
 }
 
 .ls-effort[data-tone="mid"] {
@@ -1248,8 +1263,8 @@ html[data-dsh-lime-signal] [data-slot] {
   min-width: 0;
   overflow: hidden;
   color: var(--ls-cyan, var(--dsw-alias-label-tertiary));
-  font: 600 9px/1 Consolas, "Microsoft YaHei UI", monospace;
-  letter-spacing: 0.11em;
+  font: 600 11px/1.15 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.065em;
   text-transform: uppercase;
 }
 
@@ -1308,7 +1323,7 @@ html[data-dsh-lime-signal] [data-slot] {
 .ls-effort-value {
   flex: none;
   color: var(--ls-effort-accent);
-  font: 700 11px/1 "Bahnschrift", Consolas, sans-serif;
+  font: 700 12.5px/1 "Bahnschrift", Consolas, sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-shadow: 0 0 12px color-mix(in srgb, var(--ls-effort-accent) 50%, transparent);
@@ -1467,8 +1482,8 @@ html[data-dsh-lime-signal] .ls-effort-track {
   height: 10px;
   margin-top: -1px;
   color: var(--dsw-alias-label-tertiary);
-  font: 600 8px/1 Consolas, "Microsoft YaHei UI", monospace;
-  letter-spacing: 0.08em;
+  font: 600 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   pointer-events: none;
 }
@@ -1492,6 +1507,16 @@ html[data-dsh-lime-signal] .ls-effort-track {
 .ls-effort-ticks > span.is-active {
   color: var(--ls-effort-accent);
   text-shadow: 0 0 8px color-mix(in srgb, var(--ls-effort-accent) 55%, transparent);
+}
+
+.ls-effort-error {
+  display: block;
+  margin-top: 4px;
+  color: var(--dsw-alias-state-error-primary, #f87171);
+  font: 600 12px/15px "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
 }
 
 .ls-effort[data-pending] .ls-effort-track::after {
@@ -1747,6 +1772,86 @@ html[data-dsh-lime-signal] .ls-effort-track {
   flex: 1;
 }
 
+.ls-theme-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.ls-theme-options-label {
+  margin-right: 2px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 24px;
+}
+
+.ls-theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 29px;
+  padding: 0 9px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ls-theme-option:hover {
+  border-color: var(--dsw-alias-border-l3);
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.ls-theme-option:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+.ls-theme-option-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-tertiary);
+  opacity: 0.62;
+}
+
+.ls-theme-option b {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ls-theme-option.is-on {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 48%, transparent);
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-label-primary);
+}
+
+.ls-theme-option.is-on .ls-theme-option-dot {
+  background: var(--dsw-alias-state-business-primary);
+  opacity: 1;
+}
+
+.ls-theme-option.is-on b {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.ls-theme-compat {
+  margin-top: 7px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 17px;
+}
+
 .ls-theme-title {
   display: flex;
   align-items: center;
@@ -1764,7 +1869,7 @@ html[data-dsh-lime-signal] .ls-effort-track {
   border-radius: 2px;
   color: var(--dsw-alias-state-business-primary);
   font-family: Consolas, monospace;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 16px;
   letter-spacing: 0.08em;
@@ -1773,15 +1878,15 @@ html[data-dsh-lime-signal] .ls-effort-track {
 .ls-theme-description {
   margin-top: 2px;
   color: var(--dsw-alias-label-secondary);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 12.5px;
+  line-height: 19px;
 }
 
 .ls-theme-active-note {
-  margin-top: 5px;
+  margin-top: 6px;
   color: var(--dsw-alias-label-secondary);
-  font-size: 11px;
-  line-height: 16px;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .ls-theme-controls {
@@ -1797,8 +1902,8 @@ html[data-dsh-lime-signal] .ls-effort-track {
   align-items: center;
   gap: 6px;
   color: var(--dsw-alias-label-secondary);
-  font-size: 11px;
-  line-height: 14px;
+  font-size: 12px;
+  line-height: 16px;
   white-space: nowrap;
 }
 
@@ -1822,15 +1927,15 @@ html[data-dsh-lime-signal] .ls-effort-track {
 .ls-theme-action {
   box-sizing: border-box;
   flex: none;
-  min-width: 88px;
-  height: 32px;
+  min-width: 94px;
+  height: 34px;
   padding: 0 13px;
   border: 1px solid var(--dsw-alias-border-l3);
   border-radius: 3px;
   background: transparent;
   color: var(--dsw-alias-label-primary);
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -1869,13 +1974,12 @@ html[data-dsh-lime-signal][data-ls-scheme="light"] .mP3x-q_frame {
 
 html[data-dsh-lime-signal][data-ls-scheme="light"] .mP3x-q_centerCol {
   background-color: transparent;
-  background-image: url("__LS_GRAFFITI_MAIN_LIGHT__");
 }
 
 html[data-dsh-lime-signal][data-ls-scheme="light"] .mP3x-q_sidebarCol {
   background-color: #f5f8ef;
   background-image:
-    url("__LS_GRAFFITI_SIDE_LIGHT__"),
+    var(--ls-art-side),
     linear-gradient(90deg, transparent calc(100% - 1px), rgba(34, 90, 75, 0.34) 100%),
     radial-gradient(ellipse 150% 28% at 0% 0%, rgba(95, 150, 240, 0.16) 0%, transparent 72%),
     repeating-linear-gradient(0deg, rgba(41, 70, 55, 0.035) 0 1px, transparent 1px 5px);
@@ -1951,7 +2055,7 @@ html[data-dsh-lime-signal][data-ls-scheme="light"] .wtg9ga_scrollFade {
 
 html[data-dsh-lime-signal][data-ls-scheme="light"] .an3WzG_header {
   border-bottom-color: rgba(57, 97, 208, 0.25);
-  background: linear-gradient(180deg, rgba(248, 250, 242, 0.86), rgba(248, 250, 242, 0.2));
+  background: linear-gradient(180deg, #f8faf2 0%, #f1f3e9 100%);
 }
 
 html[data-dsh-lime-signal][data-ls-scheme="light"] .an3WzG_headerBlank {
@@ -1992,7 +2096,7 @@ html[data-dsh-lime-signal][data-ls-scheme="light"] [data-conversation-variant="m
   border-color: rgba(57, 97, 208, 0.23);
   border-top-color: rgba(57, 97, 208, 0.46);
   border-left: 2px solid var(--ls-cyan);
-  background: linear-gradient(155deg, rgba(253, 254, 248, 0.94) 0%, rgba(247, 250, 241, 0.88) 55%, rgba(247, 250, 243, 0.94) 100%);
+  background: linear-gradient(155deg, #fdfef8 0%, #f8faf2 55%, #f7faf3 100%);
   box-shadow:
     0 28px 80px rgba(44, 64, 50, 0.16),
     inset 0 0 0 1px rgba(255, 255, 255, 0.7);
@@ -2062,7 +2166,10 @@ html[data-dsh-lime-signal][data-ls-scheme="light"] .VJlF5q_root[data-expanded] [
 }
 
 html[data-dsh-lime-signal][data-ls-scheme="light"] .an3WzG_composerSeat {
-  background: linear-gradient(180deg, rgba(247, 249, 242, 0) 0px, rgba(247, 249, 242, 0.94) 38px) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
 }
 
 html[data-dsh-lime-signal][data-ls-scheme="light"] .GRgSLq_card {
@@ -2171,38 +2278,9 @@ html[data-dsh-lime-signal][data-ls-scheme="light"] .ls-theme-state.is-on::before
   box-shadow: 0 0 8px rgba(53, 92, 200, 0.45);
 }
 
-/* --------------------------------------------------------------------------
-   Interface keys — every button-like control shares the signal treatment.
-   Component-specific fills and borders stay intact; this layer adds the
-   cyan hover ring, lime press tick and a soft glow in both colour schemes.
-   -------------------------------------------------------------------------- */
-
-html[data-dsh-lime-signal] :is(button, [role="button"], summary) {
-  transition:
-    outline-color 160ms ease,
-    color 160ms ease,
-    background-color 160ms ease,
-    border-color 160ms ease,
-    box-shadow 180ms ease,
-    filter 160ms ease,
-    transform 120ms ease;
-}
-
-html[data-dsh-lime-signal] :is(button, [role="button"], summary):not(:disabled):not([aria-disabled="true"]):hover {
-  outline: 1px solid color-mix(in srgb, var(--ls-cyan) 62%, transparent);
-  outline-offset: 2px;
-  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--ls-cyan) 30%, transparent));
-}
-
-html[data-dsh-lime-signal] :is(button, [role="button"], summary):not(:disabled):not([aria-disabled="true"]):active {
-  outline-color: var(--ls-lime);
-  transform: translateY(1px) scale(0.985);
-}
-
-html[data-dsh-lime-signal] :is(button, [role="button"], summary):focus-visible {
-  outline: 2px solid var(--ls-cyan);
-  outline-offset: 2px;
-}
+/* Controls keep their own component transitions, hover geometry and press
+   transforms. LIME SIGNAL only supplies the shared focus colour above; it does
+   not install a global button transition or transform every button on :active. */
 
 html[data-dsh-lime-signal] kbd {
   padding: 0 4px;
@@ -2411,7 +2489,7 @@ html[data-dsh-lime-signal] .ls-boot-corner {
   top: 46px;
   z-index: 2;
   color: var(--ls-cyan);
-  font: 600 10px/1 Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 11px/1 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   animation: ls-boot-rise 500ms ease 180ms both;
@@ -2459,7 +2537,7 @@ html[data-dsh-lime-signal] .ls-boot-kicker {
   align-items: center;
   gap: 10px;
   color: var(--ls-cyan);
-  font: 600 11px/1 Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 12px/1 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   animation: ls-boot-rise 480ms ease 210ms both;
@@ -2504,7 +2582,7 @@ html[data-dsh-lime-signal] .ls-boot-seek {
 html[data-dsh-lime-signal] .ls-boot-caption {
   margin-top: 13px;
   color: var(--ls-muted);
-  font: 600 11px/1 Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 12px/1 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   animation: ls-boot-rise 480ms ease 560ms both;
@@ -2528,7 +2606,7 @@ html[data-dsh-lime-signal] .ls-boot-meter-label,
 html[data-dsh-lime-signal] .ls-boot-count {
   position: absolute;
   top: -19px;
-  font: 600 9px/1 Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.14em;
 }
 
@@ -2555,10 +2633,10 @@ html[data-dsh-lime-signal] .ls-boot-meter-fill {
 html[data-dsh-lime-signal] .ls-boot-status {
   position: relative;
   width: min(360px, 62vw);
-  height: 12px;
+  height: 14px;
   margin-top: 9px;
   color: var(--ls-dim);
-  font: 600 9px/12px Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 10.5px/14px Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.16em;
   text-align: left;
   text-transform: uppercase;
@@ -2616,7 +2694,7 @@ html[data-dsh-lime-signal] .ls-boot-footer {
   display: flex;
   justify-content: space-between;
   color: var(--ls-dim);
-  font: 600 9px/1 Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   animation: ls-boot-rise 500ms ease 300ms both;
@@ -2635,7 +2713,7 @@ html[data-dsh-lime-signal] .ls-boot-log {
   flex-direction: column;
   gap: 6px;
   color: var(--ls-dim);
-  font: 600 9px/1.4 Consolas, "Microsoft YaHei UI", monospace;
+  font: 600 10.5px/1.4 Consolas, "Microsoft YaHei UI", monospace;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   pointer-events: none;
@@ -2870,9 +2948,9 @@ html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_newSessionShortcut {
   border-radius: 2px;
   background: rgba(5, 8, 9, 0.32);
   color: var(--ls-muted);
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.045em;
   opacity: 0.86;
 }
 
@@ -3107,7 +3185,7 @@ html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_brandName .wtg9ga_localBuildT
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_brandIdentity::after {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_root:not(.wtg9ga_collapsed) .wtg9ga_newSession {
@@ -3121,7 +3199,7 @@ html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_newSessionContent > svg {
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_newSessionShortcut {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_panelEntry > .wtg9ga_panelRow {
@@ -3130,7 +3208,7 @@ html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_panelEntry > .wtg9ga_panelRow
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_panelEntry::before {
-  font-size: 10px;
+  font-size: 11.5px;
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_root .GAkraW_sectionLabel {
@@ -3149,7 +3227,7 @@ html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_root .wnFoaW_sessionRow .wnFo
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_root .wnFoaW_sessionRow .wnFoaW_time {
-  font-size: 11px;
+  font-size: 11.5px;
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] ._2ImnHa_title {
@@ -3165,7 +3243,7 @@ html[data-dsh-lime-signal][data-ls-scheme] [data-session-panel-row] [data-row-pa
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] ._2ImnHa_badgeTotal {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 html[data-dsh-lime-signal][data-ls-scheme] ._2ImnHa_fold {
@@ -3185,15 +3263,53 @@ html[data-dsh-lime-signal][data-ls-scheme] ._2ImnHa_fold {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* The animated SVGs are swapped for build-time static twins, so no SMIL or
+     CSS animation keeps running inside the background image. */
+  html[data-dsh-lime-signal] {
+    --ls-art-main: url("__LS_GRAFFITI_MAIN_STATIC__");
+    --ls-art-side: url("__LS_GRAFFITI_SIDE_STATIC__");
+  }
+
+  html[data-dsh-lime-signal][data-ls-scheme="light"] {
+    --ls-art-main: url("__LS_GRAFFITI_MAIN_LIGHT_STATIC__");
+    --ls-art-side: url("__LS_GRAFFITI_SIDE_LIGHT_STATIC__");
+  }
+
+  html[data-dsh-lime-signal] * {
+    scroll-behavior: auto !important;
+  }
+
+  /* The boot is opt-in and is never shown when motion is reduced. */
+  html[data-dsh-lime-signal] .ls-boot-screen {
+    display: none !important;
+  }
+
+  /* The sidebar keeps its lit state and lamp, but drops sweeps, glints, lift
+     and breathing-ring motion. */
+  html[data-dsh-lime-signal] .wtg9ga_root:not(.wtg9ga_collapsed) .wtg9ga_newSession::after,
+  html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_panelEntry > .wtg9ga_panelRow::after,
+  html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_panelEntryActive > .wtg9ga_panelRow::after {
+    display: none !important;
+  }
+
   html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_panelEntryActive::after,
   html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_panelEntryActive > .wtg9ga_panelRow::after {
     animation: none !important;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html[data-dsh-lime-signal] * {
-    scroll-behavior: auto !important;
+  html[data-dsh-lime-signal] .wtg9ga_newSession:hover,
+  html[data-dsh-lime-signal] .wtg9ga_brandMark:hover,
+  html[data-dsh-lime-signal][data-ls-scheme] .wtg9ga_root:not(.wtg9ga_collapsed) .wtg9ga_newSession:active,
+  .ls-effort-range:hover::-webkit-slider-thumb,
+  .ls-effort-range:active::-webkit-slider-thumb {
+    transform: none !important;
+  }
+
+  .ls-effort,
+  .ls-effort *,
+  .ls-effort *::before,
+  .ls-effort *::after {
+    transition: none !important;
   }
 
   .ls-effort-orb,
@@ -3290,6 +3406,154 @@ html[data-dsh-lime-signal] .ls-boot-brand-fallback b {
   padding: 3px 5px 2px;
   border: 1px solid var(--ls-cyan);
   color: var(--ls-cyan);
-  font: 600 8.5px/1 Consolas, monospace;
+  font: 600 10px/1 Consolas, monospace;
   letter-spacing: 0.12em;
+}
+
+/* Stronger secondary text for users who ask for more contrast, and full
+   opacity for the small functional labels that normally sit slightly muted. */
+@media (prefers-contrast: more) {
+  html[data-dsh-lime-signal] {
+    --ls-text: #f3f5fa;
+    --ls-muted: #d4d8e0;
+    --ls-dim: #b0b5c0;
+    --ls-cyan: #87aaff;
+    --ls-lime-hot: #a6bcff;
+  }
+
+  html[data-dsh-lime-signal][data-ls-scheme="light"] {
+    --ls-text: #10151f;
+    --ls-muted: #2f3745;
+    --ls-dim: #465266;
+    --ls-cyan: #183fa8;
+    --ls-lime-hot: #173ea8;
+    --ls-lime-ink: #071a5a;
+  }
+
+  html[data-dsh-lime-signal] .wtg9ga_brandIdentity::after,
+  html[data-dsh-lime-signal] .wtg9ga_panelEntry::before,
+  html[data-dsh-lime-signal] .wtg9ga_newSessionShortcut,
+  html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .an3WzG_composerHero::before,
+  html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .an3WzG_composerHero::after,
+  html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .WOwLGG_titleGroup::after,
+  html[data-dsh-lime-signal] .an3WzG_root[data-phase="hero"] .an3WzG_heroWorkspaceRow::before {
+    opacity: 1 !important;
+  }
+}
+
+/* Windows Contrast Themes / forced-colors: the paint is decoration, not
+   information. Drop it, inherit system colours and keep strong focus marks. */
+@media (forced-colors: active) {
+  html[data-dsh-lime-signal] .mP3x-q_frame {
+    background: Canvas !important;
+    background-image: none !important;
+  }
+
+  html[data-dsh-lime-signal] .mP3x-q_centerCol,
+  html[data-dsh-lime-signal] .mP3x-q_sidebarCol {
+    background-color: Canvas !important;
+    background-image: none !important;
+  }
+
+  html[data-dsh-lime-signal] .V4vHZW_column,
+  html[data-dsh-lime-signal] .an3WzG_header,
+  html[data-dsh-lime-signal] .GRgSLq_card,
+  html[data-dsh-lime-signal] [data-message-bubble],
+  html[data-dsh-lime-signal] [data-session-panel],
+  html[data-dsh-lime-signal] .ls-theme-row,
+  html[data-dsh-lime-signal] .ls-effort {
+    border-color: CanvasText !important;
+    background: Canvas !important;
+    background-image: none !important;
+    color: CanvasText !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-theme-option,
+  html[data-dsh-lime-signal] .ls-theme-action {
+    border: 1px solid ButtonText !important;
+    background: ButtonFace !important;
+    color: ButtonText !important;
+    box-shadow: none !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-theme-action.is-on,
+  html[data-dsh-lime-signal] .ls-theme-option.is-on {
+    border-color: Highlight !important;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-theme-option.is-on b,
+  html[data-dsh-lime-signal] .ls-theme-option.is-on .ls-theme-option-dot,
+  html[data-dsh-lime-signal] .ls-theme-kicker,
+  html[data-dsh-lime-signal] .ls-theme-state.is-on::before,
+  html[data-dsh-lime-signal] .ls-theme-option-dot {
+    color: inherit !important;
+    background: currentColor !important;
+    box-shadow: none !important;
+    opacity: 1;
+  }
+
+  html[data-dsh-lime-signal] .ls-theme-kicker {
+    border-color: CanvasText !important;
+    background: transparent !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-theme-swatch {
+    border-color: CanvasText !important;
+    background: Canvas !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-theme-swatch::before {
+    background: Highlight !important;
+    box-shadow: none !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-theme-swatch::after,
+  html[data-dsh-lime-signal] .ls-effort-orb {
+    display: none !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-effort-track {
+    border: 1px solid CanvasText;
+    background: Canvas !important;
+    box-shadow: none !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-effort-fill,
+  html[data-dsh-lime-signal] .ls-effort-pips i.is-on {
+    background: Highlight !important;
+    box-shadow: none !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-effort-label,
+  html[data-dsh-lime-signal] .ls-effort-value,
+  html[data-dsh-lime-signal] .ls-effort-ticks > span.is-active,
+  html[data-dsh-lime-signal] .ls-effort-error {
+    color: CanvasText !important;
+    text-shadow: none !important;
+  }
+
+  html[data-dsh-lime-signal] .ls-effort-range::-webkit-slider-thumb {
+    border-color: CanvasText !important;
+    background: Highlight !important;
+    box-shadow: none !important;
+  }
+
+  html[data-dsh-lime-signal] a {
+    color: LinkText !important;
+  }
+
+  html[data-dsh-lime-signal] ::selection {
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  html[data-dsh-lime-signal] :is(button, a, input, [role="button"], summary):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
 }
