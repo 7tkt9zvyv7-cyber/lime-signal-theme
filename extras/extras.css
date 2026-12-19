@@ -1,0 +1,959 @@
+html[data-dsh-lime-signal] .mP3x-q_frame {
+  transition: filter 900ms cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+html[data-dsh-lime-signal][data-ls-booting] .mP3x-q_frame {
+  filter: blur(10px) saturate(0.8) brightness(0.78);
+}
+
+.ls-effort {
+  --ls-effort-accent: var(--ls-lime, var(--dsw-alias-state-business-primary, #3c70ff));
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 1 254px;
+  width: clamp(184px, 19vw, 254px);
+  min-width: 176px;
+  margin-right: 2px;
+  padding: 2px 9px 1px 12px;
+  border-left: 1px solid color-mix(in srgb, var(--ls-effort-accent) 42%, transparent);
+  color: var(--dsw-alias-label-primary);
+  font-family: "Bahnschrift", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;}
+.ls-effort[data-tone="low"] {
+  --ls-effort-accent: var(--ls-cyan, var(--dsw-alias-state-business-primary, #3c70ff));}
+.ls-effort[data-tone="off"] {
+  --ls-effort-accent: var(--dsw-alias-label-tertiary);}
+.ls-effort[data-tone="mid"] {
+  --ls-effort-accent: var(--ls-lime, var(--dsw-alias-state-business-primary, #3c70ff));}
+.ls-effort[data-tone="max"] {
+  --ls-effort-accent: var(--ls-magenta, #2861ff);}
+.ls-effort[data-error] {
+  --ls-effort-accent: var(--dsw-alias-state-error-primary, #2b64ff);}
+.ls-effort:hover {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ls-effort-accent) 7%, transparent), transparent 78%);}
+.ls-effort[data-tone="max"] {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ls-effort-accent) 14%, transparent), transparent 82%);
+  box-shadow: inset 2px 0 0 var(--ls-effort-accent);}
+.ls-effort[data-tone="mid"] .ls-effort-orb {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  opacity: 0.85;}
+.ls-effort[data-tone="max"] .ls-effort-orb {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  opacity: 0.95;
+  filter: blur(3px);
+  animation-duration: 1.55s;}
+.ls-effort[data-tone="max"] .ls-effort-label svg {
+  animation: ls-effort-star-throb 1.4s ease-in-out infinite;}
+.ls-effort-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 14px;
+  white-space: nowrap;}
+.ls-effort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ls-cyan, var(--dsw-alias-label-tertiary));
+  font: 600 11px/1.15 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;}
+.ls-effort-label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;}
+.ls-effort-label svg {
+  flex: none;
+  color: var(--ls-effort-accent);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ls-effort-accent) 45%, transparent));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);}
+.ls-effort:hover .ls-effort-label svg {
+  transform: rotate(22deg) scale(1.16);}
+.ls-effort-meter {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;}
+.ls-effort-pips {
+  display: inline-flex;
+  align-items: flex-end;
+  flex: none;
+  gap: 2px;
+  height: 11px;}
+.ls-effort-pips i {
+  display: block;
+  width: 3px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 48%, transparent);
+  transition: background-color 0.18s, box-shadow 0.18s, transform 0.18s;}
+.ls-effort-pips i:nth-child(1) { height: 5px;}
+.ls-effort-pips i:nth-child(2) { height: 8px;}
+.ls-effort-pips i:nth-child(3) { height: 11px;}
+.ls-effort-pips i.is-on {
+  background: var(--ls-effort-accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ls-effort-accent) 60%, transparent);}
+.ls-effort[data-tone="max"] .ls-effort-pips i.is-on {
+  animation: ls-effort-pip-pulse 0.72s ease-in-out infinite alternate;}
+.ls-effort-value {
+  flex: none;
+  color: var(--ls-effort-accent);
+  font: 700 12.5px/1 "Bahnschrift", Consolas, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--ls-effort-accent) 50%, transparent);}
+.ls-effort-value.is-pulsing {
+  animation: ls-effort-value-pop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;}
+.ls-effort[data-pending] .ls-effort-value {
+  animation: ls-effort-blink 0.7s ease-in-out infinite alternate;}
+.ls-effort-rail {
+  position: relative;
+  height: 19px;
+  margin-top: 1px;}
+.ls-effort-track {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 4px;
+  margin-top: -2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: rgba(168, 171, 178, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;}
+html[data-dsh-lime-signal] .ls-effort-track {
+  background: rgba(161, 166, 180, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(196, 202, 220, 0.08);}
+.ls-effort-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ls-effort-accent) 30%, transparent), var(--ls-effort-accent));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--ls-effort-accent) 60%, transparent);
+  transition: width 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);}
+.ls-effort-stop {
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border: 1px solid color-mix(in srgb, var(--ls-effort-accent) 58%, transparent);
+  border-radius: 50%;
+  background: var(--dsw-alias-bg-base, #fff);}
+.ls-effort-stop.is-past {
+  border-color: var(--ls-effort-accent);
+  background: var(--ls-effort-accent);}
+.ls-effort-orb {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ls-effort-accent) 52%, transparent) 0%, transparent 68%);
+  filter: blur(2px);
+  opacity: 0.75;
+  pointer-events: none;
+  animation: ls-effort-breathe 2.8s ease-in-out infinite;
+  transition: left 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;}
+.ls-effort:hover .ls-effort-orb {
+  opacity: 0.95;}
+.ls-effort-range {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 19px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;}
+.ls-effort-range::-webkit-slider-runnable-track {
+  height: 19px;
+  border: none;
+  background: transparent;}
+.ls-effort-range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: 1.5px;
+  border: 2px solid var(--ls-void, #080e10);
+  border-radius: 50%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: radial-gradient(circle at 36% 30%, #fff 0 8%, var(--ls-effort-accent) 45%, color-mix(in srgb, var(--ls-effort-accent) 40%, #050809) 100%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ls-effort-accent) 88%, transparent), 0 0 16px color-mix(in srgb, var(--ls-effort-accent) 64%, transparent);
+  cursor: grab;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;}
+.ls-effort-range:hover::-webkit-slider-thumb {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 1px var(--ls-effort-accent), 0 0 22px color-mix(in srgb, var(--ls-effort-accent) 80%, transparent);}
+.ls-effort-range:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+  cursor: grabbing;}
+.ls-effort-range::-moz-range-track {
+  height: 19px;
+  border: none;
+  background: transparent;}
+.ls-effort-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ls-void, #080e10);
+  border-radius: 50%;
+  background: var(--ls-effort-accent);
+  box-shadow: 0 0 0 1px var(--ls-effort-accent), 0 0 16px var(--ls-effort-accent);
+  cursor: grab;}
+.ls-effort:has(.ls-effort-range:focus-visible) {
+  border-radius: 2px;
+  outline: 1px solid var(--ls-cyan, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;}
+.ls-effort-ticks {
+  position: relative;
+  height: 10px;
+  margin-top: -1px;
+  color: var(--dsw-alias-label-tertiary);
+  font: 600 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  pointer-events: none;}
+.ls-effort-ticks > span {
+  position: absolute;
+  left: var(--stop-pos);
+  white-space: nowrap;
+  transition: color 0.18s, text-shadow 0.18s;
+  transform: translateX(-50%);}
+.ls-effort-ticks > span:first-child {
+  transform: none;}
+.ls-effort-ticks > span:last-child {
+  transform: translateX(-100%);}
+.ls-effort-ticks > span.is-active {
+  color: var(--ls-effort-accent);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--ls-effort-accent) 55%, transparent);}
+.ls-effort-error {
+  display: block;
+  margin-top: 4px;
+  color: var(--dsw-alias-state-error-primary, #f87171);
+  font: 600 12px/15px "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;}
+.ls-effort[data-pending] .ls-effort-track::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -36%;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: ls-effort-scan 0.95s linear infinite;
+  pointer-events: none;}
+.ls-effort-burst {
+  --ls-burst-end: 2.6;
+  --ls-burst-duration: 0.55s;
+  --ls-particle-duration: 0.55s;
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  pointer-events: none;}
+.ls-effort-burst[data-force="2"] {
+  --ls-burst-end: 3.4;
+  --ls-burst-duration: 0.8s;
+  --ls-particle-duration: 0.8s;}
+.ls-effort-burst[data-force="3"] {
+  --ls-burst-end: 4.8;
+  --ls-burst-duration: 1.05s;
+  --ls-particle-duration: 1.05s;}
+.ls-effort-burst::before,
+.ls-effort-burst::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border: 1px solid var(--ls-effort-accent);
+  border-radius: 50%;
+  animation: ls-effort-ripple var(--ls-burst-duration) ease-out both;}
+.ls-effort-burst::after {
+  animation-delay: calc(var(--ls-burst-duration) * 0.18);}
+.ls-effort-burst i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: var(--ls-effort-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ls-effort-accent) 65%, transparent);
+  transform: rotate(var(--a)) translateY(0);
+  animation: ls-effort-particle var(--ls-particle-duration) cubic-bezier(0.16, 0.7, 0.3, 1) both;
+  animation-delay: var(--d, 0s);}
+.ls-effort-burst[data-force="1"] i {
+  width: 3px;
+  height: 3px;
+  margin: -1.5px;}
+.ls-effort-burst[data-force="3"] i {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ls-effort-accent) 80%, transparent);}
+.ls-effort-bolt {
+  position: absolute;
+  bottom: 0;
+  left: -2.5px;
+  width: 5px;
+  height: var(--h, 28px);
+  opacity: 0;
+  background: var(--ls-effort-accent);
+  clip-path: polygon(48% 0, 100% 30%, 60% 42%, 94% 67%, 57% 70%, 80% 100%, 0 63%, 40% 53%, 16% 35%, 44% 23%);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ls-effort-accent) 70%, transparent));
+  transform-origin: 50% 100%;
+  animation: ls-effort-bolt 0.72s cubic-bezier(0.16, 0.7, 0.3, 1) both;
+  animation-delay: var(--d, 0s);}
+.ls-effort-blast {
+  position: absolute;
+  z-index: 6;
+  inset: -7px -11px -8px -13px;
+  border-radius: 4px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 54% 92% at var(--ls-effort-blast-x, 50%) 55%,
+    color-mix(in srgb, var(--ls-effort-accent) 54%, transparent) 0%,
+    color-mix(in srgb, var(--ls-effort-accent) 18%, transparent) 34%,
+    transparent 72%
+  );
+  opacity: 0;
+  animation: ls-effort-blast 0.62s cubic-bezier(0.16, 0.8, 0.3, 1) both;}
+.ls-effort-blast[data-force="1"] {
+  animation-duration: 0.42s;
+  background: radial-gradient(
+    ellipse 36% 70% at var(--ls-effort-blast-x, 50%) 55%,
+    color-mix(in srgb, var(--ls-effort-accent) 26%, transparent) 0%,
+    transparent 72%
+  );}
+.ls-effort-blast[data-force="2"] {
+  animation-duration: 0.62s;}
+.ls-effort-blast[data-force="3"] {
+  animation-duration: 0.92s;
+  box-shadow:
+    0 0 0 1px var(--ls-effort-accent),
+    0 0 26px color-mix(in srgb, var(--ls-effort-accent) 55%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--ls-effort-accent) 28%, transparent);
+  background: radial-gradient(
+    ellipse 62% 104% at var(--ls-effort-blast-x, 50%) 55%,
+    color-mix(in srgb, var(--ls-effort-accent) 66%, transparent) 0%,
+    color-mix(in srgb, var(--ls-effort-accent) 24%, transparent) 38%,
+    transparent 76%
+  );}
+@keyframes ls-effort-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 0.95; transform: scale(1.12); }}
+@keyframes ls-effort-star-throb {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(28deg) scale(1.28); filter: drop-shadow(0 0 9px var(--ls-effort-accent)); }}
+@keyframes ls-effort-pip-pulse {
+  from { opacity: 0.58; transform: scaleY(0.82); }
+  to { opacity: 1; transform: scaleY(1.08); }}
+@keyframes ls-effort-value-pop {
+  0% { opacity: 0.4; filter: blur(2px); transform: translateY(4px) scale(0.86); }
+  60% { opacity: 1; filter: blur(0); transform: translateY(-1px) scale(1.08); }
+  100% { opacity: 1; filter: blur(0); transform: none; }}
+@keyframes ls-effort-blink {
+  from { opacity: 0.45; }
+  to { opacity: 1; }}
+@keyframes ls-effort-scan {
+  from { left: -36%; }
+  to { left: 104%; }}
+@keyframes ls-effort-ripple {
+  0% { opacity: 0.9; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(var(--ls-burst-end, 2.5)); }}
+@keyframes ls-effort-particle {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(-2px) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--r, 25px))) scale(0.35); }}
+@keyframes ls-effort-bolt {
+  0% { opacity: 0; transform: rotate(var(--a)) scaleY(0.12); }
+  18% { opacity: 1; }
+  48% { opacity: 1; transform: rotate(var(--a)) scaleY(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) scaleY(1.16); }}
+@keyframes ls-effort-blast {
+  0% { opacity: 0; transform: scale(0.94); }
+  16% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.05); }}
+.ls-theme-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;}
+.ls-theme-options-label {
+  margin-right: 2px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 24px;}
+.ls-theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 29px;
+  padding: 0 9px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;}
+.ls-theme-option:hover {
+  border-color: var(--dsw-alias-border-l3);
+  background: var(--dsw-alias-interactive-bg-hover);}
+.ls-theme-option:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;}
+.ls-theme-option-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-tertiary);
+  opacity: 0.62;}
+.ls-theme-option b {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;}
+.ls-theme-option.is-on {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 48%, transparent);
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-label-primary);}
+.ls-theme-option.is-on .ls-theme-option-dot {
+  background: var(--dsw-alias-state-business-primary);
+  opacity: 1;}
+.ls-theme-option.is-on b {
+  color: var(--dsw-alias-state-business-primary);}
+html[data-dsh-lime-signal][data-ls-scheme="light"] .ls-effort[data-tone="mid"] {
+  --ls-effort-accent: var(--ls-lime-ink);}
+html[data-dsh-lime-signal][data-ls-scheme="light"] .ls-effort-track {
+  background: rgba(32, 59, 43, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(20, 48, 30, 0.06);}
+html[data-dsh-lime-signal] .ls-boot-screen {
+  position: fixed;
+  z-index: 2147483600;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: circle(160% at 50% 48%);
+  color: var(--ls-text);
+  background:
+    radial-gradient(ellipse 64% 62% at 50% 50%, color-mix(in srgb, var(--ls-cyan) 20%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 66% at 18% 10%, color-mix(in srgb, var(--ls-violet) 24%, transparent) 0%, transparent 65%),
+    radial-gradient(ellipse 62% 62% at 82% 88%, color-mix(in srgb, var(--ls-lime) 18%, transparent) 0%, transparent 70%),
+    var(--ls-void);
+  font-family: "Bahnschrift", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  animation: ls-boot-screen-in 180ms ease-out both;
+  transition: clip-path 820ms cubic-bezier(0.62, 0, 0.18, 1);
+  will-change: clip-path;}
+html[data-dsh-lime-signal] .ls-boot-screen.is-out {
+  clip-path: circle(0% at 50% 48%);
+  animation: none;
+  pointer-events: none;}
+html[data-dsh-lime-signal] .ls-boot-screen.is-out .ls-boot-center {
+  opacity: 0;
+  transform: translateY(-10px) scale(1.08);}
+html[data-dsh-lime-signal] .ls-boot-screen.is-out .ls-boot-wash::after {
+  animation: ls-boot-spin 560ms linear infinite;}
+html[data-dsh-lime-signal] .ls-boot-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ls-cyan) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ls-cyan) 8%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 20%, transparent 85%);
+  mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 20%, transparent 85%);
+  opacity: 0.6;
+  animation: ls-boot-grid-in 900ms ease-out both;}
+html[data-dsh-lime-signal] .ls-boot-wash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 82vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid color-mix(in srgb, var(--ls-cyan) 24%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.62;
+  animation: ls-boot-ring-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;}
+html[data-dsh-lime-signal] .ls-boot-wash::before,
+html[data-dsh-lime-signal] .ls-boot-wash::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;}
+html[data-dsh-lime-signal] .ls-boot-wash::before {
+  inset: 10%;
+  border: 1px dashed color-mix(in srgb, var(--ls-cyan) 28%, transparent);
+  animation: ls-boot-spin 14s linear infinite;}
+html[data-dsh-lime-signal] .ls-boot-wash::after {
+  inset: 1.5%;
+  border: 2px solid transparent;
+  border-top-color: var(--ls-lime);
+  border-right-color: color-mix(in srgb, var(--ls-cyan) 55%, transparent);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ls-lime) 35%, transparent));
+  animation: ls-boot-spin 2.6s linear infinite;}
+html[data-dsh-lime-signal] .ls-boot-beam {
+  position: absolute;
+  inset: -24% -32%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(108deg,
+    transparent 43%,
+    color-mix(in srgb, var(--ls-cyan) 18%, transparent) 48%,
+    color-mix(in srgb, var(--ls-lime) 25%, transparent) 50%,
+    transparent 57%);
+  transform: translateX(-65%) skewX(-9deg);
+  animation: ls-boot-beam 1.45s cubic-bezier(0.25, 0.5, 0.2, 1) 0.18s both;}
+html[data-dsh-lime-signal] .ls-boot-pulses {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 82vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;}
+html[data-dsh-lime-signal] .ls-boot-pulses i {
+  position: absolute;
+  inset: 18%;
+  border: 1px solid color-mix(in srgb, var(--ls-cyan) 40%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ls-boot-pulse 2.8s cubic-bezier(0.2, 0.65, 0.25, 1) infinite;}
+html[data-dsh-lime-signal] .ls-boot-pulses i:nth-child(2) {
+  border-color: color-mix(in srgb, var(--ls-lime) 42%, transparent);
+  animation-delay: 1.4s;}
+html[data-dsh-lime-signal] .ls-boot-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;}
+html[data-dsh-lime-signal] .ls-boot-stars i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ls-lime);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ls-lime) 70%, transparent);
+  opacity: 0;
+  animation: ls-boot-twinkle 2.4s ease-in-out infinite;
+  animation-delay: calc(0.18s + var(--i, 0) * 0.16s);}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(2n) {
+  background: var(--ls-cyan);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ls-cyan) 70%, transparent);}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(1) { top: 24%; left: 8%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(2) { top: 63%; left: 13%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(3) { top: 83%; left: 22%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(4) { top: 18%; left: 78%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(5) { top: 40%; left: 89%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(6) { top: 72%; left: 94%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(7) { top: 84%; left: 71%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(8) { top: 11%; left: 37%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(9) { top: 7%; left: 60%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(10) { top: 44%; left: 14%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(11) { top: 62%; left: 82%;}
+html[data-dsh-lime-signal] .ls-boot-stars i:nth-child(12) { top: 26%; left: 35%;}
+html[data-dsh-lime-signal] .ls-boot-scan {
+  position: absolute;
+  z-index: 1;
+  top: -30vh;
+  right: 0;
+  left: 0;
+  height: 30vh;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom,
+    transparent,
+    color-mix(in srgb, var(--ls-cyan) 9%, transparent) 44%,
+    color-mix(in srgb, var(--ls-lime) 13%, transparent) 50%,
+    transparent);
+  animation: ls-boot-scan 1.9s cubic-bezier(0.45, 0, 0.3, 1) 120ms both;}
+html[data-dsh-lime-signal] .ls-boot-corner {
+  position: absolute;
+  top: 46px;
+  z-index: 2;
+  color: var(--ls-cyan);
+  font: 600 11px/1 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: ls-boot-rise 500ms ease 180ms both;}
+html[data-dsh-lime-signal] .ls-boot-corner::before {
+  content: "● ";
+  color: var(--ls-lime);}
+html[data-dsh-lime-signal] .ls-boot-corner-tl {
+  left: 30px;}
+html[data-dsh-lime-signal] .ls-boot-corner-tr {
+  right: 30px;
+  color: var(--ls-muted);}
+html[data-dsh-lime-signal] .ls-boot-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 420ms ease, transform 720ms cubic-bezier(0.2, 0.8, 0.2, 1);}
+html[data-dsh-lime-signal] .ls-boot-star {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 21px;
+  background: var(--ls-lime);
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 20px color-mix(in srgb, var(--ls-lime) 58%, transparent));
+  animation: ls-boot-star 900ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;}
+html[data-dsh-lime-signal] .ls-boot-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ls-cyan);
+  font: 600 12px/1 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  animation: ls-boot-rise 480ms ease 210ms both;}
+html[data-dsh-lime-signal] .ls-boot-kicker i {
+  color: var(--ls-dim);
+  font-style: normal;}
+html[data-dsh-lime-signal] .ls-boot-word {
+  display: flex;
+  align-items: baseline;
+  margin: 12px 0 0;
+  font-family: Impact, "Arial Black", "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+  font-size: clamp(72px, 13.5vw, 190px);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transform: skewX(-4deg);}
+html[data-dsh-lime-signal] .ls-boot-word span {
+  display: inline-block;
+  opacity: 0;
+  animation: ls-boot-word-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;}
+html[data-dsh-lime-signal] .ls-boot-deep {
+  color: var(--ls-lime-ink);
+  text-shadow: 5px 5px 0 color-mix(in srgb, var(--ls-magenta) 64%, transparent);
+  animation-delay: 250ms !important;}
+html[data-dsh-lime-signal] .ls-boot-seek {
+  color: var(--ls-cyan);
+  text-shadow: 5px 5px 0 color-mix(in srgb, var(--ls-lime) 22%, transparent);
+  animation-delay: 380ms !important;}
+html[data-dsh-lime-signal] .ls-boot-caption {
+  margin-top: 13px;
+  color: var(--ls-muted);
+  font: 600 12px/1 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  animation: ls-boot-rise 480ms ease 560ms both;}
+html[data-dsh-lime-signal] .ls-boot-caption span {
+  color: var(--ls-lime-ink);}
+html[data-dsh-lime-signal] .ls-boot-meter {
+  position: relative;
+  width: min(360px, 62vw);
+  height: 2px;
+  margin-top: 29px;
+  background: color-mix(in srgb, var(--ls-cyan) 22%, transparent);
+  overflow: visible;
+  animation: ls-boot-rise 480ms ease 280ms both;}
+html[data-dsh-lime-signal] .ls-boot-meter-label,
+html[data-dsh-lime-signal] .ls-boot-count {
+  position: absolute;
+  top: -19px;
+  font: 600 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.14em;}
+html[data-dsh-lime-signal] .ls-boot-meter-label {
+  left: 0;
+  color: var(--ls-dim);}
+html[data-dsh-lime-signal] .ls-boot-count {
+  right: 0;
+  color: var(--ls-cyan);
+  font-variant-numeric: tabular-nums;}
+html[data-dsh-lime-signal] .ls-boot-meter-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--ls-cyan), var(--ls-lime));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--ls-lime) 50%, transparent);
+  transform-origin: left;
+  animation: ls-boot-fill 2s cubic-bezier(0.22, 0.8, 0.25, 1) 250ms both;}
+html[data-dsh-lime-signal] .ls-boot-status {
+  position: relative;
+  width: min(360px, 62vw);
+  height: 14px;
+  margin-top: 9px;
+  color: var(--ls-dim);
+  font: 600 10.5px/14px Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.16em;
+  text-align: left;
+  text-transform: uppercase;
+  animation: ls-boot-rise 480ms ease 260ms both;}
+html[data-dsh-lime-signal] .ls-boot-step {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation: ls-boot-step 700ms ease both;}
+html[data-dsh-lime-signal] .ls-boot-step-1 {
+  animation-delay: 300ms;}
+html[data-dsh-lime-signal] .ls-boot-step-2 {
+  animation-delay: 1000ms;}
+html[data-dsh-lime-signal] .ls-boot-step-3 {
+  animation-delay: 1700ms;
+  animation-duration: 400ms;}
+html[data-dsh-lime-signal] .ls-boot-status-live {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--ls-lime-ink);
+  opacity: 0;
+  animation: ls-boot-live-in 300ms ease 2200ms both;}
+html[data-dsh-lime-signal] .ls-boot-status-live::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--ls-lime-ink);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--ls-lime-ink) 65%, transparent);
+  vertical-align: 1px;}
+html[data-dsh-lime-signal] .ls-boot-footer {
+  position: absolute;
+  right: 30px;
+  bottom: 23px;
+  left: 30px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: var(--ls-dim);
+  font: 600 10.5px/1 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: ls-boot-rise 500ms ease 300ms both;}
+html[data-dsh-lime-signal] .ls-boot-footer span:last-child {
+  color: var(--ls-cyan);}
+html[data-dsh-lime-signal] .ls-boot-log {
+  position: absolute;
+  z-index: 2;
+  bottom: 55px;
+  left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ls-dim);
+  font: 600 10.5px/1.4 Consolas, "Microsoft YaHei UI", monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  pointer-events: none;}
+html[data-dsh-lime-signal] .ls-boot-log span {
+  opacity: 0;
+  animation: ls-boot-rise 420ms ease both;}
+html[data-dsh-lime-signal] .ls-boot-log span:nth-child(1) { animation-delay: 620ms;}
+html[data-dsh-lime-signal] .ls-boot-log span:nth-child(2) { animation-delay: 960ms;}
+html[data-dsh-lime-signal] .ls-boot-log span:nth-child(3) { animation-delay: 1380ms;}
+html[data-dsh-lime-signal] .ls-boot-log i {
+  margin-right: 8px;
+  color: var(--ls-cyan);
+  font-style: normal;}
+html[data-dsh-lime-signal] .ls-boot-log b {
+  color: var(--ls-lime-ink);
+  font-weight: 600;}
+html[data-dsh-lime-signal] .ls-boot-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ls-lime);
+  opacity: 0;
+  animation: ls-boot-flash 520ms ease 2.18s both;}
+@keyframes ls-boot-screen-in {
+  from { opacity: 0; }
+  to { opacity: 1; }}
+@keyframes ls-boot-grid-in {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 0.6; transform: scale(1); }}
+@keyframes ls-boot-ring-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
+  to { opacity: 0.62; transform: translate(-50%, -50%) scale(1); }}
+@keyframes ls-boot-spin {
+  to { transform: rotate(360deg); }}
+@keyframes ls-boot-pulse {
+  0% { opacity: 0; transform: scale(0.44); }
+  16% { opacity: 0.62; }
+  100% { opacity: 0; transform: scale(1.42); }}
+@keyframes ls-boot-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  42% { opacity: 0.9; transform: scale(1.35); }}
+@keyframes ls-boot-scan {
+  0% { opacity: 0; transform: translateY(0); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(130vh); }}
+@keyframes ls-boot-beam {
+  0% { opacity: 0; transform: translateX(-65%) skewX(-9deg); }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(65%) skewX(-9deg); }}
+@keyframes ls-boot-star {
+  0% { opacity: 0; transform: scale(0.2) rotate(-135deg); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0); }}
+@keyframes ls-boot-rise {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }}
+@keyframes ls-boot-word-in {
+  from { opacity: 0; transform: translateY(24px) scaleX(0.84); }
+  to { opacity: 1; transform: translateY(0) scaleX(1); }}
+@keyframes ls-boot-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }}
+@keyframes ls-boot-step {
+  0% { opacity: 0; transform: translateY(4px); }
+  12%, 80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }}
+@keyframes ls-boot-live-in {
+  from { opacity: 0; transform: translateX(6px); }
+  to { opacity: 1; transform: translateX(0); }}
+@keyframes ls-boot-flash {
+  0%, 100% { opacity: 0; }
+  28% { opacity: 0.12; }}
+@media (prefers-reduced-motion: reduce) {html[data-dsh-lime-signal] .ls-boot-screen {
+    display: none !important;}
+.ls-effort-range:hover::-webkit-slider-thumb,
+  .ls-effort-range:active::-webkit-slider-thumb {
+    transform: none !important;}
+.ls-effort,
+  .ls-effort *,
+  .ls-effort *::before,
+  .ls-effort *::after {
+    transition: none !important;}
+.ls-effort-orb,
+  .ls-effort-value,
+  .ls-effort[data-tone="max"] .ls-effort-label svg,
+  .ls-effort[data-tone="max"] .ls-effort-pips i.is-on,
+  .ls-effort[data-pending] .ls-effort-value,
+  .ls-effort[data-pending] .ls-effort-track::after,
+  .ls-effort-bolt,
+  .ls-effort-blast,
+  .ls-effort-burst,
+  .ls-effort-burst::before,
+  .ls-effort-burst::after,
+  .ls-effort-burst i {
+    animation: none !important;}
+.ls-effort-burst {
+    display: none;}
+.ls-effort-bolt,
+  .ls-effort-blast {
+    display: none;}
+.ls-effort-orb {
+    opacity: 0.55;}
+.ls-effort[data-pending] .ls-effort-track::after {
+    display: none;}}
+html[data-dsh-lime-signal] .ls-boot-screen {
+  clip-path: none;
+  transition: opacity 900ms cubic-bezier(0.22, 0.8, 0.25, 1);
+  will-change: opacity;
+  animation: ls-boot-screen-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;}
+html[data-dsh-lime-signal] .ls-boot-screen.is-out {
+  clip-path: none;
+  opacity: 0;}
+html[data-dsh-lime-signal] .ls-boot-brand {
+  display: block;
+  flex: none;
+  margin: 0 0 17px;
+  color: var(--ls-text);
+  transform-origin: center center;
+  scale: 1.34;
+  will-change: transform;}
+html[data-dsh-lime-signal] .ls-boot-brand .wtg9ga_brandIdentity {
+  display: flex;
+  align-items: center;
+  width: max-content;}
+html[data-dsh-lime-signal] .ls-boot-brand-fallback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ls-text);}
+html[data-dsh-lime-signal] .ls-boot-brand-fallback svg {
+  width: 50px;
+  height: auto;
+  color: var(--ls-lime);}
+html[data-dsh-lime-signal] .ls-boot-brand-fallback span {
+  font-family: "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1;}
+html[data-dsh-lime-signal] .ls-boot-brand-fallback b {
+  padding: 3px 5px 2px;
+  border: 1px solid var(--ls-cyan);
+  color: var(--ls-cyan);
+  font: 600 10px/1 Consolas, monospace;
+  letter-spacing: 0.12em;}
+@media (forced-colors: active) {html[data-dsh-lime-signal] .ls-effort {
+    border-color: CanvasText !important;
+    background: Canvas !important;
+    background-image: none !important;
+    color: CanvasText !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;}
+html[data-dsh-lime-signal] .ls-theme-option {
+    border: 1px solid ButtonText !important;
+    background: ButtonFace !important;
+    color: ButtonText !important;
+    box-shadow: none !important;}
+html[data-dsh-lime-signal] .ls-theme-option.is-on {
+    border-color: Highlight !important;
+    background: Highlight !important;
+    color: HighlightText !important;}
+html[data-dsh-lime-signal] .ls-theme-option.is-on b,
+  html[data-dsh-lime-signal] .ls-theme-option.is-on .ls-theme-option-dot,
+  html[data-dsh-lime-signal] .ls-theme-option-dot {
+    color: inherit !important;
+    background: currentColor !important;
+    box-shadow: none !important;
+    opacity: 1;}
+html[data-dsh-lime-signal] .ls-effort-orb {
+    display: none !important;}
+html[data-dsh-lime-signal] .ls-effort-track {
+    border: 1px solid CanvasText;
+    background: Canvas !important;
+    box-shadow: none !important;}
+html[data-dsh-lime-signal] .ls-effort-fill,
+  html[data-dsh-lime-signal] .ls-effort-pips i.is-on {
+    background: Highlight !important;
+    box-shadow: none !important;}
+html[data-dsh-lime-signal] .ls-effort-label,
+  html[data-dsh-lime-signal] .ls-effort-value,
+  html[data-dsh-lime-signal] .ls-effort-ticks > span.is-active,
+  html[data-dsh-lime-signal] .ls-effort-error {
+    color: CanvasText !important;
+    text-shadow: none !important;}
+html[data-dsh-lime-signal] .ls-effort-range::-webkit-slider-thumb {
+    border-color: CanvasText !important;
+    background: Highlight !important;
+    box-shadow: none !important;}}

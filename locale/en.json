@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "LIME SIGNAL · Neon industrial",
-    "description": "LIME SIGNAL is an industrial-neon theme for DeepSeek Harness: original graffiti, terminal-style conversation cards, instrument-keycap sidebar chrome and matched cobalt-on-obsidian / cobalt-on-paper appearances that follow Appearance. By default it changes visuals only. The star-signal boot and the reasoning-effort slider are opt-in and off by default; the slider really changes the selected model's reasoning effort, and the boot never plays when motion is reduced. Uses local fonts only and makes no network requests. Built for DSH 0.3.0-rc.4; some decoration selectors depend on that release's CSS-module class names."
+    "description": "LIME SIGNAL is a purely visual industrial-neon theme for DeepSeek Harness: original graffiti, terminal-style conversation cards, instrument-keycap sidebar chrome and matched cobalt-on-obsidian / cobalt-on-paper appearances that follow Appearance. It adds no functional controls and does not change model, session or input behaviour. It collects no data, uses local fonts only and makes no network requests. Built for DSH 0.3.0-rc.4 with a runtime CSS-module adapter for hashed class changes."
   }
 }

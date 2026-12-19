@@ -1,0 +1,3 @@
+- insert:
+    - id: lime-signal-extras
+      name: '@local/lime-signal-extras'

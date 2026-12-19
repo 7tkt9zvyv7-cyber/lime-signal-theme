@@ -1,7 +1,7 @@
 {
   "name": "@local/lime-signal-theme",
-  "version": "1.25.0",
-  "description": "LIME SIGNAL · 荧光信号 — an industrial-neon theme for DeepSeek Harness with original graffiti, matched cobalt-on-obsidian / cobalt-on-paper appearances and a runtime DSH CSS-module adapter. Optional boot intro and reasoning slider are off by default.",
+  "version": "1.26.0",
+  "description": "LIME SIGNAL · 荧光信号 — a purely visual industrial-neon theme for DeepSeek Harness: original graffiti, matched cobalt-on-obsidian / cobalt-on-paper appearances and a runtime DSH CSS-module adapter. It adds no functional controls.",
   "license": "MIT",
   "author": "7tkt9zvyv7-cyber",
   "homepage": "https://github.com/7tkt9zvyv7-cyber/lime-signal-theme#readme",
@@ -57,8 +57,6 @@
       "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-client-ui-theme",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-model-selection",
         "@deepseek-ai/dsh-client-ui-settings-general",
         "@deepseek-ai/dsh-client-ui-renderer"
       ]
